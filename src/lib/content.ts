@@ -73,7 +73,7 @@ export const experiences: Experience[] = [
     type: "Part-Time",
     points: [
       "Review Flutter, iOS (Swift), and Android (Jetpack Compose) submissions across Dicoding's professional mobile learning paths, evaluating architecture, state management, dependency injection, and test coverage, with written, actionable feedback.",
-      "Hold a 4.9/5 average rating across 131 student feedback responses, with 95 submissions reviewed in the last three months (Oct-Dec 2026).",
+      "Hold a 4.9/5 average rating across 131 student feedback responses, with 200+ contributions in the past year.",
     ],
     tags: ["Flutter", "iOS / Swift", "Architecture", "Code Review"],
   },
