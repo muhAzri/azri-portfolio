@@ -179,9 +179,9 @@ export const projects: Project[] = [
   },
   {
     name: "Roadvale: Car Rental Tycoon",
-    blurb: "My newest release: a car rental business sim where you check every customer and grow the fleet. Monetized with AdMob and in-app purchases.",
+    blurb: "My newest release: a car rental business sim where you check every customer and grow the fleet. Built with Flutter and monetized with AdMob and in-app purchases.",
     badge: "Latest release",
-    tags: ["Mobile game", "AdMob", "IAP"],
+    tags: ["Flutter", "AdMob", "IAP"],
     href: "https://play.google.com/store/apps/details?id=com.lambdainteractive.roadvale",
     hrefLabel: "Google Play",
   },
