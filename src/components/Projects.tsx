@@ -69,7 +69,7 @@ export function Projects() {
     <section id="projects" className="mx-auto max-w-6xl px-5 py-24 md:py-32">
       <SectionHeading
         title="Things I've built"
-        blurb="An award-winning learning platform, open-source iOS apps, and privacy-first utilities on Google Play."
+        blurb="Games and apps I designed, built, and released myself, plus client work."
       />
       <div className="mt-14 grid gap-4 md:grid-cols-6">
         {projects.slice(0, cells.length).map((p, i) => (

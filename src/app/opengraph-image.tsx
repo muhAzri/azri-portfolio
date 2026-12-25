@@ -74,7 +74,7 @@ export default function OG() {
               maxWidth: 900,
             }}
           >
-            Flutter, Android, iOS and Kotlin Multiplatform. Based in Jakarta.
+            Flutter, Android, iOS and Kotlin Multiplatform. Based in Greater Jakarta.
           </div>
         </div>
       </div>

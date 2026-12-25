@@ -66,7 +66,7 @@ const jsonLd = {
   image: `${SITE_URL}${profile.photo}`,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Jakarta",
+    addressLocality: "Depok",
     addressCountry: "ID",
   },
   sameAs: [socials.github, socials.linkedin, socials.googlePlay],

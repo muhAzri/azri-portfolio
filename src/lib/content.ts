@@ -9,21 +9,21 @@ export const profile = {
   shortName: "Azri",
   role: "Mobile Developer",
   roleLong: "Mobile Developer: Flutter, Android, iOS",
-  location: "Jakarta, Indonesia",
+  location: "Depok (Greater Jakarta), Indonesia",
   email: "muhammad.azri.f.s@gmail.com",
   phone: "+62 887 0967 2250",
   photo: "/azri.webp",
   tagline:
-    "I build cross-platform mobile apps, from fintech and smart-building products to an award-winning learning platform.",
+    "I build mobile apps with Flutter, Kotlin and Swift, from fintech and marketplace products to games on both stores.",
   heroLine:
-    "Mobile developer shipping Flutter, Android and iOS apps, from fintech and smart buildings to education.",
+    "Mobile developer shipping Flutter, Android and iOS apps, from fintech and marketplaces to my own games.",
   summary:
-    "Mobile developer with 3+ years of cross-platform delivery experience and Dicoding Expert-level certifications across Flutter, Android (Kotlin), iOS (Swift), and React. I ship production apps on Google Play under the Zrif Apps profile, including a Dicoding IdCamp 2024 winning project, and review professional Flutter & iOS submissions as an External Code Reviewer at Dicoding Indonesia.",
+    "Mobile developer with 3+ years of professional experience (since 2023) shipping cross-platform apps in Flutter and React Native, backed by hands-on native Android (Kotlin, Jetpack Compose) and iOS (Swift, SwiftUI) work. Most recently the sole mobile developer on a Flutter C2C marketplace, owning every main feature end to end, from real-time chat to in-app purchases.",
 } as const;
 
 export const socials = {
   github: "https://github.com/muhAzri",
-  linkedin: "https://linkedin.com/in/muhammad-azri-fatihah-susanto",
+  linkedin: "https://www.linkedin.com/in/muh-azri/",
   googlePlay: "https://play.google.com/store/apps/developer?id=Zrif+Apps",
   email: "mailto:muhammad.azri.f.s@gmail.com",
 } as const;
@@ -31,15 +31,15 @@ export const socials = {
 export const stats = [
   { value: "3+", label: "Years shipping mobile" },
   { value: "4", label: "Dicoding Expert certs" },
-  { value: "1", label: "IdCamp 2024 win" },
-  { value: "5", label: "Apps on Google Play" },
+  { value: "Top 5", label: "IDCamp 2024 graduate" },
+  { value: "6", label: "Own apps & games live" },
 ] as const;
 
 export const highlights = [
   "Dicoding Expert across Flutter, Android, iOS & React",
   "External Code Reviewer at Dicoding Indonesia",
-  "Published on Google Play as Zrif Apps",
-  "Winner, Dicoding IdCamp 2024",
+  "Self-published on Google Play and the App Store",
+  "Top 5 Graduate, IDCamp 2024 (Android path)",
 ] as const;
 
 export type Experience = {
@@ -56,29 +56,37 @@ export const experiences: Experience[] = [
     role: "Flutter Developer",
     company: "Koda Tech Academy",
     period: "Jun 2026 - Present",
-    type: "Full-Time",
+    type: "Contract, now freelance",
     points: [
-      "Developed and maintained a multiplatform C2C marketplace app in Flutter, structured with Clean Architecture (domain-data-presentation) and BLoC/Cubit across 17+ feature modules, as part of an IT consulting team.",
-      "Built a real-time in-app chat system on Supabase Realtime with optimistic message delivery, zoomable image attachments, read receipts, and day-grouped history.",
-      "Designed the full listing lifecycle (create, edit, draft, publish, mark-as-sold, delete) with HydratedBloc draft persistence, seller stats, a paginated wishlist, and a post-transaction review/rating system.",
-      "Implemented a trust & safety layer covering ID/face-photo verification, a badge/achievement system, and block/report moderation tooling.",
-      "Integrated RESTful APIs (Dio) across auth, listings, chat, location, and notifications with token-based sessions, auto-refresh, and forced re-login on expiry; built a GPS-driven address system (Geolocator, Google Maps SDK) and deep linking via Android App Links / iOS Universal Links.",
-      "Managed multi-environment builds (development, staging, production) with distinct flavors, bundle IDs, and signing keystores, plus bilingual (ID/EN) localization and versioned releases.",
-      "Built a community feature with join/leave flows, role-based views (non-member, member, admin), membership approval, a community feed combining posts and listings, threaded comments, and moderation tools.",
-      "Delivered a listing \"Boost\" feature with in-app purchase support via Google Play Billing (Android) and Apple StoreKit (iOS), including backend-verified purchase activation and purchase-state recovery.",
+      "Sole mobile developer in a 5-person client team (PM, backend, UI/UX, QA), building a multiplatform C2C marketplace app in Flutter with Clean Architecture and BLoC/Cubit across 17+ feature modules, with development/staging/production flavors and bilingual (ID/EN) localization.",
+      "Built a real-time in-app chat on Supabase Realtime with optimistic message delivery, image attachments, read receipts, and day-grouped history.",
+      "Delivered a listing \"Boost\" feature with in-app purchases via Google Play Billing and Apple StoreKit, including backend-verified activation and purchase-state recovery.",
+      "Owned the full listing lifecycle (draft to mark-as-sold) with HydratedBloc draft persistence, paginated wishlist, and post-transaction reviews; built a community feature with role-based views, membership approval, threaded comments, and moderation tools.",
+      "Integrated REST APIs via Dio with token auto-refresh, GPS-based addressing (Geolocator, Google Maps SDK), and deep linking via Android App Links / iOS Universal Links.",
     ],
     tags: ["Flutter", "BLoC/Cubit", "Supabase Realtime", "Clean Architecture", "Dio", "IAP"],
   },
   {
     role: "External Code Reviewer",
     company: "Dicoding Indonesia",
-    period: "Sept 2025 - Present",
+    period: "Sep 2025 - Present",
     type: "Part-Time",
     points: [
-      "Review Flutter and iOS (Swift) submissions across Dicoding's professional mobile learning paths, evaluating architecture, state management, dependency injection, and test coverage.",
-      "Deliver written technical feedback focused on actionable improvements in code structure, naming, and idiomatic platform usage.",
+      "Review Flutter, iOS (Swift), and Android (Jetpack Compose) submissions across Dicoding's professional mobile learning paths, evaluating architecture, state management, dependency injection, and test coverage, with written, actionable feedback.",
+      "Hold a 4.9/5 average rating across 131 student feedback responses, with 95 submissions reviewed in the last three months (Oct-Dec 2026).",
     ],
     tags: ["Flutter", "iOS / Swift", "Architecture", "Code Review"],
+  },
+  {
+    role: "Freelance Mobile Developer",
+    company: "Upwork",
+    period: "Jun 2023 - Present",
+    type: "Project-based",
+    points: [
+      "Built a Flutter Android app that changes the lock-screen wallpaper on a schedule, using custom Java platform channels; extended an existing wallpaper app with a BLE tracker and location reporting.",
+      "Delivered KiraUntung, a client app published on Google Play.",
+    ],
+    tags: ["Flutter", "Platform Channels", "BLE"],
   },
   {
     role: "Mobile App Engineer",
@@ -86,12 +94,12 @@ export const experiences: Experience[] = [
     period: "Mar 2023 - Mar 2025",
     type: "Full-Time",
     points: [
-      "Delivered two consecutive ~1-year cross-platform vendor engagements for enterprise clients, working alongside a senior mobile lead on a small team; codebase used Redux and React Context with a modular, separation-of-concerns structure.",
-      "Fintech / Digital Banking: built 4 feature areas across ~24 screens & 14 bottom sheets: User & Company Management, Early Wage Access, Withdrawal flows, and multi-role Transaction History with rich filters.",
-      "Built a reusable Multi-Factor Authentication component (biometrics, Approov, email/phone OTP) reused across EWA and withdrawal flows; integrated Intercom for in-app support.",
+      "Delivered two consecutive React Native vendor engagements (~1 year each) for enterprise clients in a 3-developer mobile team led by a senior mobile lead, using Redux and React Context.",
+      "Fintech / E-Wallet: built 4 feature areas across ~24 screens and 14 bottom sheets: User & Company Management, Early Wage Access, Withdrawal flows, and multi-role Transaction History with filters.",
+      "Implemented a reusable Multi-Factor Authentication component (biometrics, Approov, email/phone OTP) reused across EWA and withdrawal flows; integrated Intercom for in-app support.",
       "Smart Building / VMS: contributed to the user-facing app in a multi-app ecosystem, covering QR visitor flows, real-time messaging, and smart-lock / gate access via NFC and BLE.",
-      "Implemented the React Native bridge for the ICT access-control vendor protocol (NFC/BLE), and integrated Linphone-based VoIP & video calling with the native team.",
-      "Implemented OAuth2 social sign-in (Google & Apple) with JWT session management.",
+      "Implemented the React Native bridge layer for an ICT access-control vendor protocol (NFC/BLE), and integrated Linphone-based VoIP and video calling with the native team.",
+      "Implemented OAuth2 social sign-in (Google & Apple) with JWT session management; led prototype development for the user-registration flow and mentored one junior developer.",
     ],
     tags: ["React Native", "Redux", "NFC / BLE", "VoIP", "OAuth2", "Fintech"],
   },
@@ -101,34 +109,20 @@ export type SkillGroup = { title: string; items: string[] };
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Mobile (Primary)",
-    items: [
-      "Flutter / Dart",
-      "Android / Kotlin (MVVM)",
-      "Jetpack Compose",
-      "iOS / Swift (MVVM)",
-      "SwiftUI",
-      "UIKit",
-      "Kotlin Multiplatform",
-    ],
+    title: "Mobile",
+    items: ["Flutter / Dart", "Android / Kotlin", "Jetpack Compose", "iOS / Swift", "SwiftUI", "UIKit", "Kotlin Multiplatform", "React Native"],
   },
   {
-    title: "State Management",
-    items: ["BLoC", "Riverpod", "Redux"],
+    title: "Architecture & State",
+    items: ["Clean Architecture", "MVVM", "BLoC / Cubit", "Redux", "Hilt", "Koin", "Swinject"],
   },
   {
-    title: "Backend & Data",
-    items: ["Golang", "PostgreSQL", "Firebase", "Supabase", "RESTful APIs"],
+    title: "Data & Backend",
+    items: ["Room / SQLite", "SwiftData", "Supabase", "Firebase", "REST APIs", "Golang", "PostgreSQL", "Next.js"],
   },
   {
-    title: "Tooling",
-    items: [
-      "Git",
-      "GitHub Actions",
-      "Codemagic",
-      "SwiftLint",
-      "Play Store Deploy",
-    ],
+    title: "Games & Tooling",
+    items: ["Flame", "AdMob", "RevenueCat", "Play Billing", "StoreKit", "Git", "GitHub Actions", "Codemagic"],
   },
 ];
 
@@ -145,64 +139,50 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Ringside: Idle Boxing",
+    blurb: "Idle boxing game built solo with Flutter and the Flame engine, live on both stores with paying players on each. Rewarded ads, in-app purchases, Play Games leaderboards, Firebase Remote Config, and localization into 10 languages.",
+    badge: "App Store & Google Play",
+    featured: true,
+    tags: ["Flutter", "Flame", "BLoC", "AdMob", "IAP"],
+    links: [{"href": "https://play.google.com/store/apps/details?id=com.lambdainteractive.ringside", "label": "Google Play"}, {"href": "https://apps.apple.com/app/id6834308947", "label": "App Store"}],
+  },
+  {
     name: "GoService",
-    blurb:
-      "Vehicle service-reminder app for motorcycle & car owners. Kotlin Multiplatform + Compose, local-first (no login), with a Next.js landing page and Supabase-backed feedback admin.",
-    badge: "Latest release",
-    featured: true,
-    tags: ["Kotlin Multiplatform", "Compose", "Next.js", "Supabase"],
-    href: "https://www.goservis.my.id/",
-    hrefLabel: "Visit site",
-    links: [
-      { href: "https://www.goservis.my.id/", label: "Visit site" },
-      {
-        href: "https://play.google.com/store/apps/details?id=com.zrifapps.goservice",
-        label: "Google Play",
-      },
-    ],
-  },
-  {
-    name: "EduKita",
-    blurb:
-      "Full-stack UTBK/SNBT exam-prep platform with Google Sign-In, progress tracking, and interactive modules. Flutter client (BLoC + Clean Architecture) on a Golang + PostgreSQL backend built from scratch.",
-    badge: "IdCamp 2024 winner",
-    featured: true,
-    tags: ["Flutter", "BLoC", "Golang", "PostgreSQL"],
-  },
-  {
-    name: "PokedexPocket",
-    blurb:
-      "Open-source native iOS app with Clean Architecture across Presentation / Domain / Data, Swinject DI, SwiftUI + RxSwift, SwiftData persistence, debounced search, infinite scroll, and two-tier image caching.",
-    badge: "Open Source",
-    tags: ["Swift", "SwiftUI", "RxSwift", "Swinject"],
-    href: "https://github.com/muhAzri/PokedexPocket",
-    hrefLabel: "View on GitHub",
-  },
-  {
-    name: "Jejak",
-    blurb:
-      "Native iOS run & walk tracker that records route, distance, pace and elevation entirely on-device. Noisy GPS goes through a Kalman filter with outlier gating and stop detection. Built with Clean Architecture, Swinject DI, Swift Testing, and adaptive layouts for foldables.",
-    badge: "Open Source",
-    tags: ["Swift", "SwiftUI", "MapKit", "Core Location", "Swinject"],
-    href: "https://github.com/muhAzri/Jejak",
-    hrefLabel: "View on GitHub",
-  },
-  {
-    name: "CashFlow",
-    blurb:
-      "Offline-first personal finance manager with BLoC, multi-currency (7 currencies), encrypted local storage, budget alerts, and an analytics dashboard. Zero-backend, privacy-first architecture.",
+    blurb: "Vehicle service log and reminder. One Kotlin Multiplatform core with Compose and SwiftUI UIs, account-free with all user data on the device.",
     badge: "On Google Play",
-    tags: ["Flutter", "BLoC", "Offline-first"],
-    href: "https://play.google.com/store/apps/developer?id=Zrif+Apps",
+    featured: true,
+    tags: ["Kotlin Multiplatform", "Compose", "SwiftUI"],
+    links: [{"href": "https://play.google.com/store/apps/details?id=com.zrifapps.goservice", "label": "Google Play"}, {"href": "https://www.goservis.my.id/", "label": "Visit site"}],
+  },
+  {
+    name: "KiraUntung",
+    blurb: "Freelance client app: a Malaysian F&B costing and profit-margin platform, packaged in Flutter and released on Google Play.",
+    badge: "1K+ downloads",
+    tags: ["Flutter", "WebView"],
+    href: "https://play.google.com/store/apps/details?id=com.socialeap.kirauntung",
     hrefLabel: "Google Play",
   },
   {
-    name: "Floating Timer",
-    blurb:
-      "Android utility using a Picture-in-Picture overlay, a focused demo of Jetpack Compose working with platform-specific Android APIs.",
+    name: "Matcha Tycoon",
+    blurb: "Idle cafe game built first as a native SwiftUI iOS game, then ported to Kotlin and Jetpack Compose. Offline earnings and versioned save migrations are covered by unit tests.",
     badge: "On Google Play",
-    tags: ["Kotlin", "Jetpack Compose", "PiP"],
-    href: "https://play.google.com/store/apps/developer?id=Zrif+Apps",
+    tags: ["Kotlin", "Jetpack Compose", "SwiftUI", "Hilt", "RevenueCat"],
+    href: "https://play.google.com/store/apps/details?id=com.lambdainteractive.matchatycoon",
+    hrefLabel: "Google Play",
+  },
+  {
+    name: "Bitmerge & Cozy Sudoku",
+    blurb: "Two native puzzle games, each with a separate pure-Kotlin engine module that generates the same daily puzzle on every device, with no backend.",
+    badge: "On Google Play",
+    tags: ["Kotlin", "Jetpack Compose", "Play Billing"],
+    links: [{"href": "https://play.google.com/store/apps/details?id=com.lambdainteractive.bitmerge", "label": "Bitmerge"}, {"href": "https://play.google.com/store/apps/details?id=com.lambdainteractive.cozysudoku", "label": "Cozy Sudoku"}],
+  },
+  {
+    name: "Roadvale: Car Rental Tycoon",
+    blurb: "My newest release: a car rental business sim where you check every customer and grow the fleet. Monetized with AdMob and in-app purchases.",
+    badge: "Latest release",
+    tags: ["Mobile game", "AdMob", "IAP"],
+    href: "https://play.google.com/store/apps/details?id=com.lambdainteractive.roadvale",
     hrefLabel: "Google Play",
   },
 ];
@@ -258,14 +238,14 @@ export const certifications: Certification[] = [
 
 export const education = [
   {
-    school: "Telkom University, Bandung",
-    detail: "B.S. Informatics Engineering, Distance Learning Program",
-    period: "Sept 2026 - Present",
+    school: "Telkom University",
+    detail: "Bachelor's degree in Informatics (S1), Distance Learning Program, in progress",
+    period: "Sep 2026 - Present",
   },
   {
     school: "SMAN 15 Kota Bekasi",
     detail: "High School Diploma, Natural Sciences",
-    period: "",
+    period: "2018 - 2021",
   },
 ];
 

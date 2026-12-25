@@ -11,7 +11,7 @@ export function Experience() {
       <div className="mx-auto max-w-6xl px-5 py-24 md:py-32">
         <SectionHeading
           title="Where I've shipped"
-          blurb="Cross-platform delivery for enterprise clients, product work on a live marketplace, and code review for Dicoding's professional mobile paths."
+          blurb="Cross-platform delivery for enterprise clients, product work on a C2C marketplace, and code review for Dicoding's professional mobile paths."
         />
 
         <div className="mt-14 border-t border-line-strong">

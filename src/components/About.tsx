@@ -15,8 +15,8 @@ export function About() {
           </p>
           <p className="mt-6 max-w-[65ch] leading-relaxed text-muted">
             I care about clean architecture and idiomatic platform code, and I
-            build native Android and iOS apps with MVVM. Past work includes multi-role banking flows, an NFC/BLE access-control
-            bridge, and a local-first utility that keeps user data on the
+            build native Android and iOS apps with MVVM. Past work includes multi-role e-wallet flows, an NFC/BLE access-control
+            bridge, and an offline utility that keeps user data on the
             device.
           </p>
         </Reveal>
