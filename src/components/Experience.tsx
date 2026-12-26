@@ -1,83 +1,54 @@
 import { Plus } from "lucide-react";
-import { Reveal } from "./Reveal";
-import { SectionHeading } from "./SectionHeading";
-import { experiences } from "@/lib/content";
-
-const VISIBLE_POINTS = 3;
+import { Heading } from "./Heading";
+import { experienceIntro, experiences } from "@/lib/content";
 
 export function Experience() {
   return (
-    <section id="experience" className="border-y border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-24 md:py-32">
-        <SectionHeading
-          title="Where I've shipped"
-          blurb="Cross-platform delivery for enterprise clients, product work on a C2C marketplace, and code review for Dicoding's professional mobile paths."
-        />
+    <section id="experience" className="gutter section-y">
+      <div className="shell grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
+        <div>
+          <Heading
+            stacked
+            parts={[{ text: "Where I've", serif: true }, { text: "shipped" }]}
+            className="mb-5 text-[clamp(2.9rem,5.6vw,5rem)]"
+          />
+          <p className="max-w-[36ch] leading-relaxed text-paper-muted">{experienceIntro}</p>
+        </div>
 
-        <div className="mt-14 border-t border-line-strong">
-          {experiences.map((exp, i) => {
-            const shown = exp.points.slice(0, VISIBLE_POINTS);
-            const rest = exp.points.slice(VISIBLE_POINTS);
-            return (
-              <Reveal key={exp.company} delay={i * 0.05}>
-                <article className="grid gap-6 border-b border-line py-10 last:border-b-0 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-16">
-                  <header className="lg:sticky lg:top-24 lg:self-start">
-                    <p className="font-mono text-xs text-subtle">{exp.period}</p>
-                    <h3 className="mt-2 text-2xl font-semibold tracking-tight text-fg">
-                      {exp.role}
-                    </h3>
-                    <p className="mt-1 text-base font-medium text-accent">{exp.company}</p>
-                    <p className="mt-1 text-sm text-muted">{exp.type}</p>
-                  </header>
-
-                  <div>
-                    <ul className="space-y-3">
-                      {shown.map((p, idx) => (
-                        <Point key={idx}>{p}</Point>
-                      ))}
-                    </ul>
-
-                    {rest.length > 0 && (
-                      <details className="group mt-3">
-                        <summary className="inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-2">
-                          <Plus className="size-4 transition-transform duration-300 group-open:rotate-45" />
-                          <span className="group-open:hidden">Show {rest.length} more</span>
-                          <span className="hidden group-open:inline">Show less</span>
-                        </summary>
-                        <ul className="mt-5 space-y-3">
-                          {rest.map((p, idx) => (
-                            <Point key={idx}>{p}</Point>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {exp.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full border border-line-strong px-3 py-1 font-mono text-xs text-muted"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+        <div className="border-t border-paper-line">
+          {experiences.map((exp) => (
+            <details key={exp.company} className="group border-b border-paper-line">
+              <summary className="flex cursor-pointer select-none items-center gap-4 py-6">
+                <span
+                  aria-hidden="true"
+                  className="display-heavy grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-ink text-[28px] text-accent shadow-[0_6px_0_#3c4230] transition-transform duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:rotate-3"
+                >
+                  {exp.company[0]}
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span role="heading" aria-level={3} className="display-heavy text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight">
+                    {exp.company}
+                  </span>
+                  <span className="text-[15px] text-paper-muted">
+                    {exp.role} · {exp.type} · {exp.period}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="grid size-11 shrink-0 place-items-center rounded-[10px] border-[1.5px] border-paper-fg transition-transform duration-500 ease-out-expo group-open:rotate-45"
+                >
+                  <Plus className="size-5" />
+                </span>
+              </summary>
+              <ul className="list-disc space-y-2.5 pb-7 pl-5 text-[15px] leading-[1.65] text-paper-muted sm:pl-[92px]">
+                {exp.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function Point({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex gap-3 text-[0.95rem] leading-relaxed text-muted">
-      <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
-      <span>{children}</span>
-    </li>
   );
 }

@@ -1,46 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SITE_URL, profile, socials } from "@/lib/content";
+import { Instrument_Serif, Mona_Sans } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL, keywords, profile, socials } from "@/lib/content";
+import { siteSchema } from "@/lib/schema";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const mona = Mona_Sans({ variable: "--font-mona", subsets: ["latin"], axes: ["wdth"] });
+const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400" });
 
-const title = `${profile.name} | ${profile.role}`;
+const title = `${profile.name} | ${profile.role} (Android, iOS, Flutter)`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: title,
-    template: `%s | ${profile.shortName}`,
+    template: "%s | Muhammad Azri",
   },
-  description: profile.summary,
+  description: profile.description,
   applicationName: `${profile.shortName} Portfolio`,
   authors: [{ name: profile.name, url: socials.github }],
   creator: profile.name,
-  keywords: [
-    "Muhammad Azri Fatihah Susanto",
-    "Mobile Developer",
-    "Flutter Developer",
-    "Android Developer",
-    "iOS Developer",
-    "Kotlin Multiplatform",
-    "React Native",
-    "Jakarta",
-    "Zrif Apps",
-  ],
-  alternates: { canonical: "/" },
+  keywords,
   openGraph: {
     type: "profile",
     url: SITE_URL,
     title,
-    description: profile.tagline,
+    description: profile.description,
     siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: profile.tagline,
+    description: profile.description,
   },
   robots: { index: true, follow: true },
   verification: {
@@ -50,34 +41,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0e10" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f0e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1f15" },
   ],
   colorScheme: "light dark",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.role,
-  email: profile.email,
-  url: SITE_URL,
-  image: `${SITE_URL}${profile.photo}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Depok",
-    addressCountry: "ID",
-  },
-  sameAs: [socials.github, socials.linkedin, socials.googlePlay],
-  knowsAbout: [
-    "Flutter",
-    "Kotlin",
-    "Swift",
-    "Kotlin Multiplatform",
-    "React Native",
-    "Mobile Development",
-  ],
 };
 
 // Runs before first paint so the saved theme never flashes the wrong colors.
@@ -89,17 +56,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${mona.variable} ${instrument.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteSchema} />
         {children}
       </body>
     </html>

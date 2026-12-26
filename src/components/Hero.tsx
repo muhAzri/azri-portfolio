@@ -1,90 +1,60 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { PortraitReveal } from "./PortraitReveal";
+import { Topo } from "./Topo";
+import { profile, projects, resumeFilename, resumeUrl } from "@/lib/content";
 
-import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Download } from "lucide-react";
-import { profile, resumeFilename, resumeUrl } from "@/lib/content";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+const btn =
+  "inline-flex min-h-[50px] items-center gap-2.5 rounded-xl px-6 text-[15px] font-bold transition-transform duration-500 ease-out-expo hover:-translate-y-[3px] active:scale-[0.97]";
 
 export function Hero() {
-  const reduce = useReducedMotion();
-  const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 28 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.8, delay, ease: EASE },
-  });
+  const latest = projects.find((p) => p.badge === "Latest release") ?? projects[0];
 
   return (
-    <section id="top" className="pt-24 pb-16 md:pb-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
-        <div>
-          <motion.span
-            {...rise(0)}
-            className="inline-flex items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-muted"
-          >
-            <span className="relative flex size-2">
-              {!reduce && (
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-              )}
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
-            </span>
-            Open to mobile engineering roles
-          </motion.span>
-
-          <motion.h1
-            {...rise(0.08)}
-            className="mt-7 text-4xl font-semibold leading-[1] tracking-tighter text-fg sm:text-6xl lg:text-7xl"
-          >
-            Muhammad Azri
-            <span className="block text-subtle">Fatihah Susanto</span>
-          </motion.h1>
-
-          <motion.p
-            {...rise(0.16)}
-            className="mt-7 max-w-[52ch] text-lg leading-relaxed text-muted md:text-xl"
-          >
-            {profile.heroLine}
-          </motion.p>
-
-          <motion.div {...rise(0.24)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-fg px-6 py-3.5 text-sm font-semibold text-bg transition-transform duration-200 hover:-translate-y-px active:scale-[0.98]"
+    <section id="top" className="relative overflow-clip">
+      <Topo />
+      <div className="gutter relative">
+        <div className="shell grid items-end gap-x-10 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.55fr)]">
+          <div className="flex flex-col items-start gap-6 self-center py-8 md:pb-12">
+            <p className="flex animate-rise items-center gap-2.5 rounded-[10px] border-[1.5px] border-paper-line px-3.5 py-2 text-sm font-semibold">
+              <span aria-hidden="true" className="size-2.5 animate-beat rounded-full bg-[#2f8f4e]" />
+              {profile.availability}
+            </p>
+            <h1 className="flex animate-rise flex-col text-[clamp(3rem,9vw,8.375rem)] leading-[0.86] [animation-delay:80ms]">
+              <span className="display-heavy">Muhammad </span>
+              <span className="display-heavy">Azri </span>
+              <span className="display-serif text-[0.86em]">Fatihah Susanto</span>
+            </h1>
+            <p className="max-w-[46ch] animate-rise text-lg leading-relaxed text-paper-muted [animation-delay:180ms] md:text-[1.35rem]">
+              <strong className="text-paper-fg">{profile.role}</strong> {profile.heroLine}
+            </p>
+            <div className="flex animate-rise flex-wrap gap-2.5 [animation-delay:280ms]">
+              <a href="#work" className={`${btn} bg-paper-fg text-paper`}>
+                View my work
+              </a>
+              <a href={resumeUrl} download={resumeFilename} className={`${btn} border-[1.5px] border-paper-fg`}>
+                Download CV
+              </a>
+            </div>
+            <Link
+              href={`/work/${latest.slug}`}
+              className="flex animate-rise items-center gap-3.5 rounded-2xl border-[1.5px] border-paper-line bg-paper/70 py-3 pl-3 pr-4 transition-transform duration-500 ease-out-expo [animation-delay:280ms] hover:-translate-y-1"
             >
-              View my work
-              <ArrowDown className="size-4" />
-            </a>
-            <a
-              href={resumeUrl}
-              download={resumeFilename}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line-strong px-6 py-3.5 text-sm font-semibold text-fg transition-colors hover:bg-surface-2 active:scale-[0.98]"
-            >
-              <Download className="size-4" />
-              Download CV
-            </a>
-          </motion.div>
+              <span aria-hidden="true" className="grid size-12 place-items-center rounded-[10px] bg-accent text-ink">
+                <ArrowUpRight className="size-5" />
+              </span>
+              <span className="flex flex-col">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-paper-muted">
+                  Latest release
+                </span>
+                <span className="font-bold">{latest.name}</span>
+              </span>
+            </Link>
+          </div>
+          <div className="mx-auto w-full max-w-[430px] animate-rise [animation-delay:180ms]">
+            <PortraitReveal />
+          </div>
         </div>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 36, rotate: 1.5 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-          className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-3 translate-y-3 rounded-card border border-accent"
-          />
-          <Image
-            src={profile.photo}
-            alt={`Portrait of ${profile.name}`}
-            width={640}
-            height={640}
-            priority
-            className="relative aspect-[4/5] w-full rounded-card object-cover object-top"
-          />
-        </motion.div>
       </div>
     </section>
   );

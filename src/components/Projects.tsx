@@ -1,160 +1,98 @@
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "./Reveal";
-import { SectionHeading } from "./SectionHeading";
-import { projects, type Project } from "@/lib/content";
-
-/**
- * Bento, 6-col grid, exactly 6 cells: [4 + 2], [2 + 4], then [3 + 3].
- * Cell tone gives real visual variation: accent fill, inverted, dotted, plain surface.
- */
-const cells = [
-  {
-    span: "md:col-span-4",
-    card: "bg-accent-solid text-on-accent",
-    title: "text-on-accent",
-    body: "text-on-accent/85",
-    chip: "border-on-accent/40 text-on-accent",
-    link: "text-on-accent",
-    big: true,
-  },
-  {
-    span: "md:col-span-2",
-    card: "bg-fg text-bg",
-    title: "text-bg",
-    body: "text-bg/75",
-    chip: "border-bg/35 text-bg",
-    link: "text-bg",
-    big: false,
-  },
-  {
-    span: "md:col-span-2",
-    card: "border border-line-strong bg-surface",
-    title: "text-fg",
-    body: "text-muted",
-    chip: "border-line-strong text-muted",
-    link: "text-accent",
-    big: false,
-  },
-  {
-    span: "md:col-span-4",
-    card: "border border-line-strong bg-surface bg-dots",
-    title: "text-fg",
-    body: "text-muted",
-    chip: "border-line-strong text-muted",
-    link: "text-accent",
-    big: false,
-  },
-  {
-    span: "md:col-span-3",
-    card: "border border-line-strong bg-surface",
-    title: "text-fg",
-    body: "text-muted",
-    chip: "border-line-strong text-muted",
-    link: "text-accent",
-    big: false,
-  },
-  {
-    span: "md:col-span-3",
-    card: "border border-line-strong bg-surface-2",
-    title: "text-fg",
-    body: "text-muted",
-    chip: "border-line-strong text-muted",
-    link: "text-accent",
-    big: false,
-  },
-] as const;
+import Link from "next/link";
+import { Heading } from "./Heading";
+import { ProjectArt } from "./ProjectArt";
+import { StoreLinks, Tags, linkClass } from "./ProjectLinks";
+import { projects, workIntro, type Project } from "@/lib/content";
 
 export function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-5 py-24 md:py-32">
-      <SectionHeading
-        title="Things I've built"
-        blurb="Games and apps I designed, built, and released myself, plus client work."
-      />
-      <div className="mt-14 grid gap-4 md:grid-cols-6">
-        {projects.slice(0, cells.length).map((p, i) => (
-          <Reveal key={p.name} delay={(i % 3) * 0.06} className={cells[i].span}>
-            <ProjectCell project={p} tone={cells[i]} />
-          </Reveal>
+    <section id="work" className="gutter section-y">
+      <div className="shell flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
+          <Heading parts={[{ text: "Selected" }, { text: "work", serif: true }]} className="text-[clamp(3.25rem,8vw,7rem)]" />
+          <p className="max-w-[38ch] text-[17px] leading-relaxed text-paper-muted">{workIntro}</p>
+        </div>
+
+        {featured.map((p, i) => (
+          <FeaturedCard key={p.slug} project={p} index={i} />
         ))}
+
+        <div className="grid gap-5 pt-3 md:grid-cols-3">
+          {rest.map((p) => (
+            <SmallCard key={p.slug} project={p} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function ProjectCell({ project, tone }: { project: Project; tone: (typeof cells)[number] }) {
-  const links =
-    project.links ??
-    (project.href ? [{ href: project.href, label: project.hrefLabel ?? "Visit site" }] : []);
-  // Whole cell is a link when there is one destination. Two destinations need
-  // separate anchors (no nested <a>), so the wrapper becomes a div.
-  const single = links.length === 1 ? links[0] : null;
-  const Wrapper = single ? "a" : "div";
-  const linkProps = single
-    ? { href: single.href, target: "_blank", rel: "noopener noreferrer" }
-    : {};
-
+function Title({ project, className }: { project: Project; className: string }) {
   return (
-    <Wrapper
-      {...linkProps}
-      className={`group flex h-full min-h-72 flex-col rounded-card p-7 transition-transform duration-300 ease-out-expo hover:-translate-y-1 md:p-8 ${tone.card}`}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <span className={`rounded-full border px-3 py-1 font-mono text-xs ${tone.chip}`}>
-          {project.badge}
-        </span>
-        {single && (
-          <ArrowUpRight
-            className={`size-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${tone.link}`}
-          />
-        )}
-      </div>
-
-      <h3
-        className={`mt-10 font-semibold tracking-tighter ${tone.title} ${
-          tone.big ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl"
-        }`}
-      >
+    <h3 className={`display-heavy ${className}`}>
+      <Link href={`/work/${project.slug}`} className="underline-offset-4 hover:underline">
         {project.name}
-      </h3>
-      <p
-        className={`mt-3 flex-1 leading-relaxed ${tone.body} ${
-          tone.big ? "max-w-[52ch] text-base md:text-lg" : "text-sm"
-        }`}
-      >
-        {project.blurb}
-      </p>
+      </Link>
+    </h3>
+  );
+}
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        {project.tags.map((t) => (
-          <span key={t} className={`rounded-full border px-3 py-1 font-mono text-xs ${tone.chip}`}>
-            {t}
-          </span>
-        ))}
+function Actions({ project }: { project: Project }) {
+  return (
+    <div className="flex flex-wrap gap-x-6 gap-y-2">
+      <Link href={`/work/${project.slug}`} className={linkClass}>
+        Details<span className="sr-only"> about {project.name}</span>
+      </Link>
+      <StoreLinks project={project} />
+    </div>
+  );
+}
+
+function FeaturedCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <article
+      data-rise
+      style={
+        {
+          "--stack-top": `${96 + index * 18}px`,
+          background: project.colors.bg,
+          color: project.colors.fg,
+        } as React.CSSProperties
+      }
+      className="stack-card group flex min-h-[410px] flex-col gap-8 rounded-[22px] p-6 shadow-[0_-10px_40px_rgba(20,23,15,0.14)] md:flex-row md:items-center md:p-10"
+    >
+      <div className="flex min-w-0 flex-[1.4] flex-col items-start gap-5">
+        <p className="text-[13px] font-bold uppercase tracking-widest">{project.badge}</p>
+        <Title project={project} className="text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[0.95]" />
+        <p className="max-w-[52ch] text-[17px] leading-relaxed">{project.blurb}</p>
+        <Tags tags={project.tags} />
+        <Actions project={project} />
       </div>
+      <div className="mx-auto w-full max-w-[390px] flex-1">
+        <ProjectArt kind={project.art} />
+      </div>
+    </article>
+  );
+}
 
-      {single ? (
-        <span className={`mt-6 text-sm font-semibold underline underline-offset-4 ${tone.link}`}>
-          {single.label}
-        </span>
-      ) : (
-        links.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4 ${tone.link}`}
-              >
-                {l.label}
-                <ArrowUpRight className="size-4" />
-              </a>
-            ))}
-          </div>
-        )
-      )}
-    </Wrapper>
+function SmallCard({ project }: { project: Project }) {
+  return (
+    <article
+      data-rise
+      style={{ background: project.colors.bg, color: project.colors.fg }}
+      className="group flex flex-col gap-3.5 rounded-[22px] p-7 transition-transform duration-500 ease-out-expo hover:-translate-y-1.5"
+    >
+      <div className="mx-auto w-full max-w-[190px]">
+        <ProjectArt kind={project.art} />
+      </div>
+      <p className="text-xs font-bold uppercase tracking-widest">{project.badge}</p>
+      <Title project={project} className="text-[2.1rem] leading-none" />
+      <p className="flex-1 text-[15px] leading-relaxed">{project.blurb}</p>
+      <Tags tags={project.tags} />
+      <Actions project={project} />
+    </article>
   );
 }

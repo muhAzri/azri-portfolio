@@ -3,16 +3,17 @@
 Personal portfolio of **Muhammad Azri Fatihah Susanto** — Mobile Developer
 (Flutter · Android · iOS · Kotlin Multiplatform).
 
-A single-page, dark, motion-driven site built with the latest Next.js. Content
-is sourced from `resume.tex` and lives in one file (`src/lib/content.ts`).
+A light/dark, motion-driven site built with Next.js: one home page plus a page
+per project. Content is sourced from `resume.tex` and lives in one file
+(`src/lib/content.ts`).
 
 ## Tech stack
 
 - **Next.js 16** (App Router, React 19, Turbopack)
 - **Tailwind CSS v4** — CSS-first theme tokens in `src/app/globals.css`
-- **Motion** (Framer Motion) for scroll reveals & hero entrance
+- **Motion** for the scroll progress bar; CSS and the Web Animations API for the rest
 - **lucide-react** for icons (brand glyphs are inline SVG in `src/components/icons.tsx`)
-- **Geist** Sans/Mono via `next/font`
+- **Mona Sans** and **Instrument Serif** via `next/font`
 
 ## Getting started
 
@@ -36,7 +37,9 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 Everything (profile, experience, projects, skills, certifications, education) is
 in **`src/lib/content.ts`** — edit there and every section updates. Swap the
-hero photo by replacing `public/azri.webp` and pointing `profile.photo` at it.
+hero photo by replacing `public/azri-cutout.png` (transparent background) and
+updating its aspect ratio in `PortraitReveal.tsx`; `public/azri.webp` is the
+image used in structured data.
 
 ## CV / Résumé
 
@@ -63,23 +66,30 @@ To update it:
 ```
 src/
   app/
-    page.tsx              single-page composition
-    layout.tsx            metadata, fonts, JSON-LD (Person)
-    globals.css           dark theme tokens + utilities
+    page.tsx              home page
+    work/[slug]/          one page per project, plus its Markdown version
+    index.md/ llms.txt/ llms-full.txt/   plain-text versions of the site
+    layout.tsx            metadata, fonts, site-wide JSON-LD
+    globals.css           theme tokens + utilities
     opengraph-image.tsx   dynamic OG image (next/og)
     icon.svg sitemap.ts robots.ts
-  components/             Navbar, Hero, About, Experience, Projects, Skills,
-                         Certifications, Education, Resume, Contact, Footer,
-                         Reveal (motion), SectionHeading, LogoMark, icons
-  lib/content.ts         all portfolio content (single source of truth)
-cv/resume.tex            LaTeX CV source
-public/resume.pdf        compiled CV served by the Résumé section
+  components/             one file per section, plus shared pieces
+  lib/content.ts          all portfolio content (single source of truth)
+  lib/markdown.ts         Markdown / llms.txt generators
+  lib/schema.ts           schema.org JSON-LD
+public/azri-cutout.png    transparent portrait used by the hero
+cv/resume.tex             LaTeX CV source
+public/resume.pdf         compiled CV served by the Résumé section
 ```
 
-## SEO
+## SEO and AI assistants
 
-Metadata API, JSON-LD `Person`, dynamic Open Graph image, `sitemap.ts`,
-`robots.ts`, and an SVG icon. All routes are statically prerendered.
+- Server-rendered HTML for all content, with Metadata API titles and canonicals
+- JSON-LD: `Person`, `WebSite`, `ProfilePage`, `FAQPage`, `ItemList`,
+  `MobileApplication` / `VideoGame`
+- `/llms.txt`, `/llms-full.txt`, `/index.md` and `/work/<slug>/index.md`
+- `sitemap.ts`, and a `robots.ts` that allows search and AI crawlers
+- All routes are statically prerendered
 
 ## Deploy
 
