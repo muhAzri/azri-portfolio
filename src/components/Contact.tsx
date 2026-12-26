@@ -1,51 +1,61 @@
-import { ArrowUpRight, Mail } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { ArrowUpRight } from "lucide-react";
+import { Heading } from "./Heading";
 import { GitHubIcon, LinkedInIcon, GooglePlayIcon } from "./icons";
-import { profile, socials } from "@/lib/content";
+import { profile, resumeUrl, socials } from "@/lib/content";
 
 const links = [
   { label: "GitHub", href: socials.github, icon: GitHubIcon },
   { label: "LinkedIn", href: socials.linkedin, icon: LinkedInIcon },
   { label: "Google Play", href: socials.googlePlay, icon: GooglePlayIcon },
+  { label: "Résumé PDF", href: resumeUrl, icon: ArrowUpRight },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-5 py-28 md:py-40">
-      <Reveal>
-        <h2 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tighter text-fg sm:text-6xl md:text-8xl">
-          Have a mobile project in mind?
-        </h2>
-        <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-muted md:text-xl">
-          Open to mobile engineering roles and freelance work. Email is the fastest way to
-          reach me.
+    <footer id="contact" className="gutter overflow-clip bg-band pb-8 pt-[clamp(3.25rem,5.5vw,5rem)] text-band-fg">
+      <div className="shell flex flex-col items-start gap-7">
+        <Heading
+          stacked
+          parts={[{ text: "Have a mobile" }, { text: "project in mind?", serif: true, accent: true }]}
+          className="text-[clamp(3rem,9vw,8rem)]"
+        />
+        <p className="max-w-[48ch] text-[19px] leading-relaxed text-band-muted">
+          Open to mobile engineering roles and freelance work. Email is the fastest way to reach me.
         </p>
-
         <a
           href={socials.email}
-          className="group mt-10 inline-flex max-w-full items-center gap-3 rounded-full bg-accent-solid px-6 py-4 text-base font-semibold text-on-accent transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] sm:px-8 sm:py-5 sm:text-2xl"
+          className="inline-flex min-h-16 max-w-full items-center gap-3 rounded-xl bg-accent px-5 text-[clamp(0.95rem,2.2vw,1.6rem)] font-bold text-ink transition-transform duration-500 ease-out-expo hover:-translate-y-[3px]"
         >
-          <Mail className="size-5 shrink-0 sm:size-6" />
-          <span className="truncate">{profile.email}</span>
-          <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-6" />
+          <span className="min-w-0 break-all">{profile.email}</span>
+          <ArrowUpRight className="size-5 shrink-0" />
         </a>
-      </Reveal>
-
-      <Reveal delay={0.1} className="mt-16 flex flex-wrap items-center gap-3">
-        {links.map((l) => (
-          <a
-            key={l.label}
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:bg-surface-2 active:scale-[0.98]"
-          >
-            <l.icon className="size-[18px]" />
-            {l.label}
-          </a>
-        ))}
-        <span className="px-2 text-sm text-subtle">{profile.location}</span>
-      </Reveal>
-    </section>
+        <ul className="flex flex-wrap gap-2.5">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2.5 rounded-xl border-[1.5px] border-band-line px-5 text-[15px] font-bold transition-colors hover:border-accent"
+              >
+                <l.icon className="size-[18px]" />
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3 flex flex-wrap justify-between gap-3 self-stretch border-t border-band-line pt-6 text-sm text-band-muted">
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <p>
+            {profile.location} ·{" "}
+            <a href="/llms.txt" className="underline underline-offset-4">
+              llms.txt
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

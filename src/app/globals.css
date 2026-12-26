@@ -1,63 +1,53 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. One accent (burnt orange), cool neutrals, auto light/dark.
- * Shape rule: interactive elements are full pills, containers use --radius-card.
+ * Design tokens.
+ * "paper" is the light ground, "band" the dark ground used by alternating
+ * sections. One lime accent: a fill with ink text anywhere, or text on a band.
  * Z-index scale: nav 40, modal 50.
  */
 :root {
   color-scheme: light dark;
 
-  --bg: #f4f4f6;
-  --surface: #fbfbfc;
-  --surface-2: #e9e9ed;
-  --line: rgba(22, 23, 26, 0.1);
-  --line-strong: rgba(22, 23, 26, 0.22);
+  --paper: #f2f0e6;
+  --paper-fg: #14170f;
+  --paper-muted: #55594b;
+  --paper-line: rgba(20, 23, 15, 0.16);
 
-  --fg: #16171a;
-  --muted: #464953;
-  --subtle: #676b77;
+  --band: #14170f;
+  --band-2: #1e2318;
+  --band-fg: #f2f0e6;
+  --band-muted: #c9ccbd;
+  --band-line: rgba(242, 240, 230, 0.2);
 
-  --accent: #c2410c;
-  --accent-solid: #c2410c;
-  --on-accent: #fff7f0;
+  --accent: #ccf23b;
+  --ink: #14170f;
+  --focus: #5c7300;
 }
 
 /* Dark applies when the user picked it, or when they follow the system and it is dark. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0d0e10;
-    --surface: #141518;
-    --surface-2: #1d1e23;
-    --line: rgba(236, 236, 238, 0.09);
-    --line-strong: rgba(236, 236, 238, 0.2);
-
-    --fg: #ececee;
-    --muted: #a8abb5;
-    --subtle: #8b8f9b;
-
-    --accent: #ff8a4c;
-    --accent-solid: #ff8a4c;
-    --on-accent: #1a0d05;
+    --paper: #1b1f15;
+    --paper-fg: #f2f0e6;
+    --paper-muted: #b4b8a6;
+    --paper-line: rgba(242, 240, 230, 0.16);
+    --band: #0f120b;
+    --band-2: #151910;
+    --focus: #ccf23b;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d0e10;
-  --surface: #141518;
-  --surface-2: #1d1e23;
-  --line: rgba(236, 236, 238, 0.09);
-  --line-strong: rgba(236, 236, 238, 0.2);
-
-  --fg: #ececee;
-  --muted: #a8abb5;
-  --subtle: #8b8f9b;
-
-  --accent: #ff8a4c;
-  --accent-solid: #ff8a4c;
-  --on-accent: #1a0d05;
+  --paper: #1b1f15;
+  --paper-fg: #f2f0e6;
+  --paper-muted: #b4b8a6;
+  --paper-line: rgba(242, 240, 230, 0.16);
+  --band: #0f120b;
+  --band-2: #151910;
+  --focus: #ccf23b;
 }
 
 :root[data-theme="light"] {
@@ -65,74 +55,104 @@
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-subtle: var(--subtle);
+  --color-paper: var(--paper);
+  --color-paper-fg: var(--paper-fg);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-line: var(--paper-line);
+  --color-band: var(--band);
+  --color-band-2: var(--band-2);
+  --color-band-fg: var(--band-fg);
+  --color-band-muted: var(--band-muted);
+  --color-band-line: var(--band-line);
   --color-accent: var(--accent);
-  --color-accent-solid: var(--accent-solid);
-  --color-on-accent: var(--on-accent);
+  --color-ink: var(--ink);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 1.25rem;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-beat: beat 2s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(44px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes beat {
+    50% {
+      transform: scale(1.5);
+      opacity: 0.5;
+    }
+  }
+}
+
+/* Condensed heavy caps, paired with serif caps for the second half of a heading. */
+@utility display-heavy {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+@utility display-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+}
+
+@utility gutter {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--fg);
+  background-color: var(--paper);
+  color: var(--paper-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--accent-solid);
-  color: var(--on-accent);
+  background: var(--accent);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
-/* Frosted nav only */
-.glass {
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass {
-    background: var(--bg);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-/* Quiet dot texture for one bento cell */
-.bg-dots {
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
-  background-size: 18px 18px;
+.bg-band,
+.bg-band-2 {
+  --focus: var(--accent);
 }
 
 /* Native <details> marker off, we draw our own affordance */
@@ -141,4 +161,37 @@ details > summary {
 }
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+/* Featured project cards pile up while scrolling, only where they fit on screen. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .stack-card {
+    position: sticky;
+    top: var(--stack-top);
+  }
+}
+
+/* Cursor reveal over the portrait: pointer devices only. */
+.xray {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .xray {
+    display: block;
+    transition: clip-path 0.18s ease-out;
+    -webkit-mask: url("/azri-cutout.png") center / 100% 100% no-repeat;
+    mask: url("/azri-cutout.png") center / 100% 100% no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

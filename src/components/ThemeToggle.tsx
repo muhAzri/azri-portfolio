@@ -42,7 +42,7 @@ export function ThemeToggle() {
       onClick={() => apply(next)}
       aria-label={`Theme: ${LABEL[theme]}. Switch to ${LABEL[next]}`}
       title={`Theme: ${LABEL[theme]}`}
-      className="grid size-10 place-items-center rounded-full border border-line-strong text-fg transition-colors hover:bg-surface-2 active:scale-[0.96]"
+      className="grid size-11 place-items-center rounded-xl border-[1.5px] border-paper-line transition-colors hover:bg-paper-line active:scale-[0.96]"
     >
       <Icon className="size-[18px]" />
     </button>

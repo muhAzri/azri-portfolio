@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { profile } from "@/lib/content";
+import { SITE_URL, profile } from "@/lib/content";
 
 export const alt = `${profile.name} | ${profile.role}`;
 export const size = { width: 1200, height: 630 };
@@ -15,9 +15,9 @@ export default function OG() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0d0e10",
+          background: "#14170f",
           padding: 72,
-          color: "white",
+          color: "#f2f0e6",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,8 +27,7 @@ export default function OG() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              border: "1.5px solid rgba(255,138,76,0.6)",
-              background: "#141518",
+              background: "#ccf23b",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -37,21 +36,21 @@ export default function OG() {
             <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
               <path
                 d="M18 48 32 16 46 48"
-                stroke="#ff8a4c"
+                stroke="#14170f"
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <path d="M25 35 H39" stroke="#ff8a4c" strokeWidth="6" strokeLinecap="round" />
+              <path d="M25 35 H39" stroke="#14170f" strokeWidth="6" strokeLinecap="round" />
             </svg>
           </div>
           <div style={{ fontSize: 26, color: "rgba(255,255,255,0.7)" }}>
-            azri.dev
+            {new URL(SITE_URL).host}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#ff8a4c", fontWeight: 600 }}>
+          <div style={{ fontSize: 30, color: "#ccf23b", fontWeight: 600 }}>
             {profile.roleLong}
           </div>
           <div
@@ -74,7 +73,7 @@ export default function OG() {
               maxWidth: 900,
             }}
           >
-            Flutter, Android, iOS and Kotlin Multiplatform. Based in Greater Jakarta.
+            Android (Kotlin), iOS (Swift) and Flutter. Based in Greater Jakarta.
           </div>
         </div>
       </div>
