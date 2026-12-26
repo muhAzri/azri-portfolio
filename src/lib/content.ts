@@ -19,7 +19,7 @@ export const profile = {
   location: "Depok (Greater Jakarta), Indonesia",
   email: "muhammad.azri.f.s@gmail.com",
   photo: "/azri.webp",
-  cutout: "/azri-cutout.png",
+  cutout: "/azri-cutout.webp",
   availability: "Open to mobile engineering roles",
   tagline:
     "I build mobile apps with Flutter, Kotlin and Swift, from fintech and marketplace products to games on both stores.",

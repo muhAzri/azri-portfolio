@@ -179,8 +179,8 @@ details > summary::-webkit-details-marker {
   .xray {
     display: block;
     transition: clip-path 0.18s ease-out;
-    -webkit-mask: url("/azri-cutout.png") center / 100% 100% no-repeat;
-    mask: url("/azri-cutout.png") center / 100% 100% no-repeat;
+    -webkit-mask: url("/azri-cutout.webp") center / 100% 100% no-repeat;
+    mask: url("/azri-cutout.webp") center / 100% 100% no-repeat;
   }
 }
 

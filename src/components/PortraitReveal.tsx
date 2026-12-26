@@ -29,18 +29,18 @@ export function PortraitReveal() {
     <div
       onPointerMove={move}
       onPointerLeave={leave}
-      className="relative aspect-[368/655] w-full [@media(pointer:fine)]:cursor-crosshair"
+      className="relative aspect-[796/1031] w-full [@media(pointer:fine)]:cursor-crosshair"
     >
       <span
         aria-hidden="true"
-        className="absolute inset-x-[4%] bottom-0 top-[14%] rounded-t-full bg-accent"
+        className="absolute bottom-0 left-[3%] right-[13%] top-[14%] rounded-t-full bg-accent"
       />
       <Image
         src={profile.cutout}
         alt={`${profile.name} holding a certificate of appreciation`}
         fill
         preload
-        sizes="(min-width: 768px) 430px, 90vw"
+        sizes="(min-width: 768px) 480px, 90vw"
         className="object-fill"
       />
       <pre

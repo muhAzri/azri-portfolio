@@ -14,13 +14,13 @@ export function Hero() {
     <section id="top" className="relative overflow-clip">
       <Topo />
       <div className="gutter relative">
-        <div className="shell grid items-end gap-x-10 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.55fr)]">
+        <div className="shell grid items-end gap-x-10 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)]">
           <div className="flex flex-col items-start gap-6 self-center py-8 md:pb-12">
             <p className="flex animate-rise items-center gap-2.5 rounded-[10px] border-[1.5px] border-paper-line px-3.5 py-2 text-sm font-semibold">
               <span aria-hidden="true" className="size-2.5 animate-beat rounded-full bg-[#2f8f4e]" />
               {profile.availability}
             </p>
-            <h1 className="flex animate-rise flex-col text-[clamp(3rem,9vw,8.375rem)] leading-[0.86] [animation-delay:80ms]">
+            <h1 className="flex animate-rise flex-col text-[clamp(3rem,8.4vw,7.75rem)] leading-[0.86] [animation-delay:80ms]">
               <span className="display-heavy">Muhammad </span>
               <span className="display-heavy">Azri </span>
               <span className="display-serif text-[0.86em]">Fatihah Susanto</span>
@@ -51,7 +51,7 @@ export function Hero() {
               </span>
             </Link>
           </div>
-          <div className="mx-auto w-full max-w-[430px] animate-rise [animation-delay:180ms]">
+          <div className="mx-auto w-full max-w-[480px] animate-rise [animation-delay:180ms]">
             <PortraitReveal />
           </div>
         </div>

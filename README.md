@@ -37,7 +37,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 Everything (profile, experience, projects, skills, certifications, education) is
 in **`src/lib/content.ts`** — edit there and every section updates. Swap the
-hero photo by replacing `public/azri-cutout.png` (transparent background) and
+hero photo by replacing `public/azri-cutout.webp` (transparent background) and
 updating its aspect ratio in `PortraitReveal.tsx`; `public/azri.webp` is the
 image used in structured data.
 
@@ -77,7 +77,7 @@ src/
   lib/content.ts          all portfolio content (single source of truth)
   lib/markdown.ts         Markdown / llms.txt generators
   lib/schema.ts           schema.org JSON-LD
-public/azri-cutout.png    transparent portrait used by the hero
+public/azri-cutout.webp   transparent portrait used by the hero
 cv/resume.tex             LaTeX CV source
 public/resume.pdf         compiled CV served by the Résumé section
 ```
