@@ -16,9 +16,12 @@ export function Projects() {
           <p className="max-w-[38ch] text-[17px] leading-relaxed text-paper-muted">{workIntro}</p>
         </div>
 
-        {featured.map((p, i) => (
-          <FeaturedCard key={p.slug} project={p} index={i} />
-        ))}
+        {/* Own wrapper: the sticky stack lets go here, before the small cards. */}
+        <div className="isolate flex flex-col gap-6">
+          {featured.map((p, i) => (
+            <FeaturedCard key={p.slug} project={p} index={i} />
+          ))}
+        </div>
 
         <div className="grid gap-5 pt-3 md:grid-cols-3">
           {rest.map((p) => (
